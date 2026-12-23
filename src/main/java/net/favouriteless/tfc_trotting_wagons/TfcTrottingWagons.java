@@ -39,8 +39,6 @@ public class TfcTrottingWagons {
     public static final Logger LOGGER = LogUtils.getLogger();
     public static final TagKey<Item> GEARBOXES = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MOD_ID, "gearboxes"));
     private static final TagKey<Item> LUMBER = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("tfc", "lumber"));
-    private static final TagKey<Item> STEEL_NAILS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "nails/steel"));
-    private static final TagKey<Item> WROUGHT_IRON_NAILS = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "nails/wrought_iron"));
     private static final ResourceLocation BRASS_MECHANISMS = ResourceLocation.fromNamespaceAndPath("tfc", "brass_mechanisms");
     private static final TagKey<Item> REPAIR_STRING = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MOD_ID, "repair_string"));
     private static final TagKey<Item> REPAIR_CLOTH = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(MOD_ID, "repair_cloth"));
@@ -77,7 +75,7 @@ public class TfcTrottingWagons {
         AbstractWagon.setWheelLoss(TfcTrottingWagons::keepBrokenWheel);
         WagonBuild.setChassisBill(
                 new WagonBuild.Need("lumber", stack -> stack.is(LUMBER), 40),
-                new WagonBuild.Need("nails", stack -> stack.is(STEEL_NAILS) || stack.is(WROUGHT_IRON_NAILS), 40),
+                new WagonBuild.Need("nails", stack -> stack.is(BUILD_NAILS), 40),
                 new WagonBuild.Need("brass_mechanisms", TfcTrottingWagons::isBrassMechanisms, 4),
                 new WagonBuild.Need("gearbox", stack -> stack.is(GEARBOXES), 2));
         registerWagonBills();
