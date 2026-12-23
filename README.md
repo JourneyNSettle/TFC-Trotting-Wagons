@@ -1,6 +1,6 @@
 # TFC Trotting Wagons
 
-Compatibility addon for Trotting Wagons Extended on TerraFirmaCraft. Version 1.0.0.
+Compatibility addon for Trotting Wagons Extended on TerraFirmaCraft. Version 2.0.1.
 
 Minecraft 1.21.1, NeoForge 21.1.248.
 

@@ -91,7 +91,6 @@ public class TfcTrottingWagons {
                 () -> Component.translatable("gui.trotting_wagons.repair.string"));
         AbstractWagon.setRepairKind("slime", stack -> isItem(stack, GLUE) && !oldRepairItem(stack), () -> item(GLUE));
         bus.addListener(TfcTrottingWagons::hideWagonLongStick);
-        bus.addListener(TfcTrottingWagons::addCreativeWagons);
         LOGGER.debug("TerraFirmaCraft livestock is added to trotting_wagons:draft_animals");
     }
 
@@ -100,22 +99,6 @@ public class TfcTrottingWagons {
         if(!event.getTabKey().equals(TWCreativeTabs.MAIN.getKey()))
             return;
         event.remove(new ItemStack(TWItems.LONG_STICK.get()), CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-    }
-
-    /** Temporary. These are the same empty wagons the base builds: no wheels, harness, or fitted parts. */
-    private static void addCreativeWagons(BuildCreativeModeTabContentsEvent event) {
-        if(!event.getTabKey().equals(TWCreativeTabs.MAIN.getKey()))
-            return;
-        event.accept(TWItems.CONESTOGA_WAGON.get());
-        event.accept(TWItems.ROYAL_WAGON.get());
-        event.accept(TWItems.ARMORED_WAGON.get());
-        event.accept(TWItems.ANIMAL_WAGON.get());
-        event.accept(TWItems.LOG_WAGON.get());
-        event.accept(TWItems.BARREL_WAGON.get());
-        event.accept(TWItems.PASSENGER_WAGON.get());
-        event.accept(TWItems.WARE_WAGON.get());
-        event.accept(TWItems.KIBITKA_WAGON.get());
-        event.accept(TWItems.BIG_CART_WAGON.get());
     }
 
     private static boolean isBrassMechanisms(ItemStack stack) {
